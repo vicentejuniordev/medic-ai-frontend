@@ -38,6 +38,7 @@ export function createApi(baseUrl = '/api/v1', fetcher: typeof fetch = (...args)
   }
   const pageQuery = (cursor: string | null) => cursor ? `?limit=20&cursor=${encodeURIComponent(cursor)}` : '?limit=20';
   return {
+    capabilities: () => request<{ chatMode: 'demonstration' | 'grounded-experimental' }>('/capabilities'),
     session: (signal?: AbortSignal) => request<{ expiresAt: string }>('/sessions', 'POST', undefined, signal),
     conversations: (cursor: string | null = null) => request<Page<Conversation>>(`/conversations${pageQuery(cursor)}`),
     createConversation: () => request<Conversation>('/conversations', 'POST', {}),

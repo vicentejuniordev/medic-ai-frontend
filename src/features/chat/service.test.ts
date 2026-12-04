@@ -75,3 +75,11 @@ test('links só aceitam HTTP e HTTPS', () => {
   assert.equal(safeUrl('https://example.org'), true);
   for (const url of ['javascript:alert(1)', 'data:text/html,test', 'file:///tmp/test', '/relative']) assert.equal(safeUrl(url), false);
 });
+
+
+test('capacidade informa o modo sem expor configuração sensível', async () => {
+  let requested = '';
+  const api = createApi('/api/v1', async url => { requested = String(url); return Response.json({ chatMode: 'grounded-experimental' }); });
+  assert.deepEqual(await api.capabilities(), { chatMode: 'grounded-experimental' });
+  assert.equal(requested, '/api/v1/capabilities');
+});

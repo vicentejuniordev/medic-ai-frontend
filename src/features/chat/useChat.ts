@@ -6,6 +6,7 @@ export function useChat() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [busy, setBusy] = useState(true);
+  const [chatMode, setChatMode] = useState<'demonstration' | 'grounded-experimental'>('demonstration');
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
   const [expiresAt, setExpiresAt] = useState('');
@@ -18,10 +19,11 @@ export function useChat() {
   const mounted = useRef(false);
   function reset() { setExpiresAt(''); setConversations([]); setMessages([]); setActiveId(null); active.current = null; setAttempt(null); setConversationCursor(null); setMessageCursor(null); setReady(false); }
   async function initialize() {
+    const capabilities = await api.capabilities();
     const session = await api.session();
     const page = await api.conversations();
     if (!mounted.current) return;
-    reset(); setExpiresAt(session.expiresAt); setConversations(page.items); setConversationCursor(page.nextCursor); setReady(true);
+    reset(); setChatMode(capabilities.chatMode); setExpiresAt(session.expiresAt); setConversations(page.items); setConversationCursor(page.nextCursor); setReady(true);
   }
   async function handleError(cause: unknown) {
     if (!mounted.current) return;
@@ -99,7 +101,7 @@ export function useChat() {
       if (!id || active.current === id) { active.current = null; setActiveId(null); setMessages([]); setMessageCursor(null); setAttempt(null); }
     });
   }
-  return { conversations, activeId, messages, busy, ready, error, expiresAt, attempt, retryAt,
+  return { conversations, activeId, messages, busy, ready, chatMode, error, expiresAt, attempt, retryAt,
     select, send, retry, remove, reconnect: () => run(initialize),
     conversationCursor, messageCursor,
     moreConversations: () => run(async () => {

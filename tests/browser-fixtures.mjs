@@ -18,6 +18,7 @@ export async function exerciseFixtures(browser, base) {
   await page.route('**/api/v1/**', async route => {
     const request = route.request(), url = new URL(request.url()), path = url.pathname;
     const reply = (json, status = 200, headers) => route.fulfill({ status, json, headers });
+    if (path.endsWith('/capabilities')) return reply({ chatMode: 'grounded-experimental' });
     if (path.endsWith('/sessions')) return reply({ expiresAt: '2027-01-03T12:00:00.000Z' }, 201);
     if (path.endsWith('/topics')) return reply({ items: [{ id: 'test', title: 'Tema sintético', description: 'Teste', question: 'Teste?', icon: 'unknown', color: 'blue' }], nextCursor: null });
     if (path.endsWith('/resources')) {
@@ -46,6 +47,7 @@ export async function exerciseFixtures(browser, base) {
   try {
     await page.goto(base);
     await page.waitForFunction(() => !document.querySelector('.new-chat')?.disabled);
+    await page.getByText('IA experimental', { exact: false }).first().waitFor({ state: 'attached' });
     await openMenu();
     await button('Carregar mais conversas').click();
     await page.waitForFunction(() => document.querySelectorAll('.history-item').length === 2);

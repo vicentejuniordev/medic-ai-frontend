@@ -44,3 +44,12 @@ node tests/browser.mjs
 ```
 
 `FRONTEND_URL` permite selecionar outra URL local. `CHROME_PATH` seleciona um Chromium já instalado; `PLAYWRIGHT_MODULE` permite usar um módulo Playwright externo. A suíte cria sessões e apaga apenas o histórico que criou, testa perda de resposta após gravação real e depois usa fixtures sintéticas em viewport de 390 × 844 para paginação/fontes/erros. Não aponte a suíte para ambientes com dados reais.
+
+
+## Gemini experimental — entrega 7
+
+A inicialização consulta `/api/v1/capabilities` antes da sessão. A interface distingue a demonstração sem IA do modo Gemini experimental, identifica o provedor e informa que pergunta e trechos recuperados podem ser enviados ao Google; o histórico completo não é enviado. Chaves e parâmetros internos não chegam ao navegador. Gemini continua bloqueado em produção até a revisão B37 do backend.
+
+A suíte `tests/browser-grounded.mjs` verifica a identificação e os retornos locais de falta de evidência/escopo. Execute-a somente com banco isolado recém-preparado, sem entradas publicadas, API em NODE_ENV=test/CHAT_PROVIDER=gemini e chave/modelo falsos. Esse cenário não precisa chamar o Google; não representa avaliação do modelo real. A suíte browser.mjs continua usando modo demonstrativo com API real e fixtures sintéticas para a interface experimental.
+
+Validação desta continuação: 9 testes do serviço, build, regressão de navegador e cenário experimental com API real/base vazia. A seleção de passagens pelo Gemini real e a aprovação editorial continuam pendentes.

@@ -20,3 +20,12 @@ A validação mobile foi automatizada, sem revisão visual manual. Conteúdo de 
 - [ ] Revisão editorial e integração de IA fundamentada (B34–B37 no backend).
 - [ ] Definir hospedagem/proxy HTTPS, privacidade, retenção de backups e operação antes da publicação (B38–B41).
 - [ ] Revisão visual manual em desktop e mobile.
+
+
+## Continuação — Gemini experimental
+
+- [x] Consultar capacidades públicas antes de criar/retomar a sessão.
+- [x] Identificar demonstration/grounded-experimental nos textos e informar envio ao Gemini.
+- [x] Testar contrato de capacidades e modo experimental com fixtures e API real/base vazia.
+
+Validação: 9 testes do serviço e build aprovados; regressão demonstrativa e fixtures mobile, mais cenário experimental de insuficiência/escopo. Nenhuma chamada ao Gemini real; liberação e revisão permanecem em B34/B37 do backend.
