@@ -42,3 +42,8 @@
   .demo-note{align-items:flex-start}
   .message p{font-size:14px}
 }
+.api-error { margin: 16px 24px; padding: 12px 16px; border: 1px solid #dcc3a1; border-radius: 12px; background: #fff8ed; color: #5c3e1f; }
+.api-error p { margin: 0 0 8px; }
+.api-error button, .conversation > button, .message button, .content-page > button, .content-page [role="alert"] button, .topics-section + [role="alert"] button, .sidebar > button:not(.new-chat) { padding: 8px 12px; border: 1px solid #b8c9ce; border-radius: 8px; background: white; cursor: pointer; }
+button:disabled { cursor: default; opacity: .55; }
+.message .source-link { display: flex; margin-top: 8px; overflow-wrap: anywhere; }

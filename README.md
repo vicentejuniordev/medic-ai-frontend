@@ -1,65 +1,46 @@
-# medic-ai-frontend
-Frontend de um assistente inteligente em orientação para a  saúde.
+# Medic AI — frontend
 
-#### Objetivo
-Desenvolver um assistente que responda a perguntas educativas sobre saúde, prevenção de doenças, vacinação e hábitos saudáveis, usando uma base de conhecimento previamente selecionada.
+React 19 + TypeScript + Vite. Interface conectada à API `medic-ai-backend`: sessões anônimas por cookie HttpOnly, histórico remoto paginado, biblioteca e chat demonstrativo sem IA.
 
-## MVP frontend
+## Desenvolvimento
 
-Interface em azul e branco, construída com React, TypeScript e Vite. O planejamento e o acompanhamento das tarefas estão em [TASKS.md](TASKS.md).
+Requer Node.js 24 e backend com migrations e seed aplicados.
 
-### Executar
-
-Requisito: Node.js 22.18+ ou 24+ e npm.
-
-```bash
-npm install
-npm run dev
+```sh
+npm ci
+npm run dev -- --host localhost --port 5173 --strictPort
 ```
 
-Abra o endereço informado pelo Vite no terminal. Para gerar e conferir a versão de produção:
+Abra `http://localhost:5173`. O proxy do Vite encaminha `/api` para `http://localhost:3333`, preservando Origin. No backend, configure `FRONTEND_ORIGIN=http://localhost:5173` e inicie a API na porta 3333. Use o mesmo hostname em ambos; não misture localhost e 127.0.0.1. `--strictPort` impede troca silenciosa para uma origem não autorizada.
 
-```bash
+Produção: sirva os arquivos de `dist` e encaminhe `/api` à API pelo mesmo domínio HTTPS, preservando Origin. O proxy de desenvolvimento não faz parte do build. Configure `FRONTEND_ORIGIN` na API para a origem pública exata. Não há chave de IA nem token de sessão acessível pelo JavaScript.
+
+## Fluxos
+
+- Inicialização cria/retoma sessão e carrega conversas. Falha permite reconectar; 401 limpa os dados inacessíveis e inicia nova sessão, sem reenviar perguntas automaticamente.
+- Conversas, mensagens e materiais têm botões para carregar próximas páginas. Carregue as mensagens restantes antes de enviar outra pergunta.
+- Perguntas têm até 2.000 caracteres. Envio usa UUID estável por tentativa, reconcilia os IDs do par retornado e renderiza todas as fontes HTTP/HTTPS.
+- Falha de rede, timeout, 429, 503 e conflitos transitórios permitem repetição manual com o mesmo texto/UUID. A interface respeita Retry-After; não há laço de retries automáticos. Uma resposta pode ter sido salva mesmo se a rede falhar.
+- Após recarregar, abra a conversa e use “Verificar ou repetir resposta” nas respostas pending/failed. O clientMessageId vem do histórico do servidor. Tentativas que nunca chegaram ao servidor não são recuperadas após recarregar.
+- Exclusões individuais e do histórico exigem confirmação e só atualizam a interface após sucesso da API.
+- Biblioteca busca no servidor, cancela consultas substituídas e só mostra materiais publicados/revisados. Seed em rascunho resulta em estado vazio.
+- O histórico legado em `medic-ai:conversations:v1` permanece intocado. Nenhum histórico ou token novo é salvo em localStorage. A importação do legado não está disponível; uma futura importação deverá ser opt-in.
+
+## Verificação
+
+```sh
 npm test
 npm run build
-npm run preview
 ```
 
-### Funcionalidades
+Os testes do serviço cobrem cookies/JSON, paginação, repetição após perda de resposta, códigos/Retry-After, timeout, busca, reconciliação e URLs. Testes de navegador precisam do backend e de banco isolado; os resultados executados nesta entrega estão no TASKS.md do backend.
 
-- Assistente com perguntas livres, sugestões por tema e respostas simuladas.
-- Histórico de conversas neste navegador, retomada e exclusão na página Sobre.
-- Biblioteca pesquisável com links do Ministério da Saúde.
-- Layout responsivo, navegação por teclado, rótulos acessíveis e suporte a movimento reduzido.
+Para repetir a validação de navegador, com backend e Vite rodando e usando **banco exclusivo de testes**:
 
-### Estrutura
-
-```text
-src/
-  components/       # Elementos compartilhados
-  data/             # Temas e materiais selecionados
-  features/chat/    # Tipos, serviço mock, estado e testes do assistente
-  App.tsx           # Composição de telas e navegação local
-  main.tsx          # Entrada da aplicação
-  styles.css        # Identidade visual e responsividade
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node tests/browser.mjs
 ```
 
-A estrutura usa componentes funcionais, hooks e estado local, seguindo a abordagem de composição da [documentação oficial do React](https://react.dev/learn/thinking-in-react). Não há necessidade de roteador ou gerenciador global de estado para as três telas deste MVP. Os ícones usam Lucide. A fonte Poppins é carregada do Google Fonts, com fallback local sans-serif.
-
-### Dados e integração futura
-
-Não existe backend ou IA conectada. `src/features/chat/service.ts` expõe `sendMessage`, uma função assíncrona com latência simulada e respostas selecionadas por palavras-chave. Para integrar uma API, substitua sua implementação preservando o contrato de conteúdo e fonte e adicione o tratamento de falhas de rede na interface.
-
-O histórico usa `localStorage` com a chave `medic-ai:conversations:v1`. Os dados permanecem neste navegador; não existe autenticação, sincronização ou criptografia própria. Evite dados pessoais ou sensíveis. Se o armazenamento estiver indisponível, a aplicação mantém as conversas apenas em memória e exibe um aviso.
-
-Os testes verificam seleção temática, normalização de acentos, prioridade de limites clínicos e resposta fora do escopo. A seleção por palavras-chave é apenas demonstrativa: não é uma barreira de segurança clínica adequada para produção.
-
-Verificação desta entrega: cinco testes aprovados e build de produção concluído. Revisão visual manual pendente. A auditoria npm identificou quatro alertas altos nas dependências de desenvolvimento do Vite relacionados ao [picomatch](https://github.com/advisories/GHSA-fc5q-39xc-vjpf); a versão mais recente disponível no registro consultado (4.0.7) ainda está afetada. Acompanhar a atualização antes de publicar.
-
-### Conteúdo educativo
-
-Os exemplos são introdutórios e não substituem avaliação profissional. A base completa do produto ainda deverá ser selecionada e revisada. Referências desta demonstração:
-
-- [Saúde de A a Z](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/)
-- [Vacinação](https://www.gov.br/saude/pt-br/vacinacao)
-- [Guia alimentar para a população brasileira](https://bvsms.saude.gov.br/bvs/publicacoes/guia_alimentar_pop_bras.pdf)
+`FRONTEND_URL` permite selecionar outra URL local. `CHROME_PATH` seleciona um Chromium já instalado; `PLAYWRIGHT_MODULE` permite usar um módulo Playwright externo. A suíte cria sessões e apaga apenas o histórico que criou, testa perda de resposta após gravação real e depois usa fixtures sintéticas em viewport de 390 × 844 para paginação/fontes/erros. Não aponte a suíte para ambientes com dados reais.

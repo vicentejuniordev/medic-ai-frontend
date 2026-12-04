@@ -1,30 +1,22 @@
-# Plano de implementação do MVP
+# Desenvolvimento do frontend Medic AI
 
-## 1. Fundação
-- [x] React, TypeScript e Vite.
-- [x] Componentes funcionais, estado local e estrutura por funcionalidade.
-- [x] Identidade visual azul e branca e layout responsivo.
+## MVP inicial
 
-## 2. Assistente educativo
-- [x] Tela inicial com temas e sugestões.
-- [x] Envio de perguntas, estado de processamento e respostas simuladas.
-- [x] Histórico local e retomada de conversas.
-- [x] Limites educativos explícitos e links de fontes oficiais.
+Fundação React/TypeScript/Vite, identidade visual, assistente simulado e biblioteca local concluídos no MVP inicial. A integração abaixo substitui a simulação e o armazenamento local por dados da API.
 
-## 3. Conteúdo e privacidade
-- [x] Biblioteca com busca e links externos.
-- [x] Página sobre o projeto e exclusão do histórico local.
-- [x] Identificação de demonstração sem IA conectada.
+## Integração com o backend — 04/12/2026
 
-## 4. Verificação e documentação
-- [x] Testes da seleção de conteúdo simulado.
-- [x] Build de produção com verificação TypeScript.
-- [x] Documentação de execução, arquitetura e integração futura.
-- [ ] Revisão visual manual em navegador desktop e mobile.
+- [x] B30 — Serviço HTTP com credentials include, sessão por cookie, histórico e mensagens paginados, IDs do servidor e tratamento de 401.
+- [x] B31 — Temas e busca/biblioteca paginada da API; múltiplas fontes por resposta e estado de biblioteca ainda vazia.
+- [x] B32 — Falhas de rede/timeout, retry manual com mesmo clientMessageId, Retry-After, pending/failed e exclusões remotas com confirmação.
+- [x] B33 — Textos sobre servidor, sessão e demonstração sem IA; fluxo no navegador; legado local preservado sem importação automática.
 
-Validação: cinco testes aprovados e build concluído. A auditoria npm reportou quatro alertas altos na cadeia de desenvolvimento Vite → tinyglobby/fdir → picomatch. O registro consultado oferece picomatch 4.0.7, ainda afetado pelo GHSA-fc5q-39xc-vjpf. Acompanhar a correção antes da publicação.
+Validação: build e 8 testes do serviço aprovados. Chromium headless com API e PostgreSQL 18 isolado: sessão/cookie HttpOnly, 4 temas, envio, resposta perdida após conclusão no servidor, replay sem duplicatas, reload, 401, biblioteca vazia/busca e exclusões. Fixtures sintéticas em viewport mobile: paginação de conversas/mensagens/materiais, múltiplas fontes, 429/Retry-After, retomada de pending/failed, falha de exclusão sem perda visual e ausência de overflow horizontal.
 
-## Próxima etapa: backend (fora deste MVP)
-- Definir contrato de perguntas, respostas e fontes.
-- Implementar consulta à base de conhecimento selecionada e validação editorial.
-- Definir políticas de privacidade, retenção e segurança antes de dados reais.
+A validação mobile foi automatizada, sem revisão visual manual. Conteúdo de teste não foi publicado. A importação de histórico legado não está implementada; uma futura importação deverá exigir opt-in. As dependências não foram alteradas nesta entrega.
+
+## Próximas etapas
+
+- [ ] Revisão editorial e integração de IA fundamentada (B34–B37 no backend).
+- [ ] Definir hospedagem/proxy HTTPS, privacidade, retenção de backups e operação antes da publicação (B38–B41).
+- [ ] Revisão visual manual em desktop e mobile.
