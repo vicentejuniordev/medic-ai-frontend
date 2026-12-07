@@ -47,3 +47,83 @@
 .api-error button, .conversation > button, .message button, .content-page > button, .content-page [role="alert"] button, .topics-section + [role="alert"] button, .sidebar > button:not(.new-chat) { padding: 8px 12px; border: 1px solid #b8c9ce; border-radius: 8px; background: white; cursor: pointer; }
 button:disabled { cursor: default; opacity: .55; }
 .message .source-link { display: flex; margin-top: 8px; overflow-wrap: anywhere; }
+
+/* Superfícies suaves e acentos da identidade Medic AI. */
+:root {
+  --canvas: #eef3fa;
+  --surface: #f8faff;
+  --border: #d6e1f0;
+  --accent: #1762e8;
+  --muted: #61748e;
+  background: var(--canvas);
+}
+.main-shell {
+  background: radial-gradient(ellipse at 85% 0%, #dcebe9 0%, transparent 48%),
+    radial-gradient(ellipse at 10% 15%, #dfeaff 0%, transparent 55%), var(--canvas);
+}
+.sidebar { background: #e7eef9; border-color: #cfddf0; }
+.brand small,.nav-label,.history-empty,.history-item,.demo-status { color: var(--muted); }
+.new-chat {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 5px 14px #1762e81c;
+}
+.new-chat:hover { background: #124fc1; }
+.nav-item { color: #526883; }
+.nav-item.active {
+  background: #d6e5ff;
+  color: #174fae;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.nav-item:hover,.history-item:hover,.history-item.selected { background: #dce7f7; }
+.privacy-card {
+  background: linear-gradient(135deg, #233f69, #1a3153);
+  border-color: #2c4c79;
+  color: #f0f5ff;
+}
+.privacy-icon { color: #91c5ff; }
+.privacy-card p { color: #c4d4e9; }
+.version { background: #f3f7fd; border-color: #cad9ee; }
+.topbar { background: #eaf1fae6; border-color: var(--border); }
+.breadcrumb { color: var(--muted); }
+.educational-badge { background: #dcefe9; color: #296852; }
+.eyebrow { color: #3465a5; }
+.eyebrow>span { background: #327d6b; box-shadow: 0 0 0 4px #327d6b12; }
+.welcome-mark {
+  background: linear-gradient(140deg, #226eea, #164cb6);
+  color: #fff;
+  box-shadow: 0 0 0 7px #d4e3fa, 0 10px 25px #2358a824;
+}
+.sparkle { background: #e1f3eb; border-color: #bedfd0; color: #2d7961; }
+.welcome>p,.trust-line,.page-lead { color: var(--muted); }
+.section-heading>span,.suggestions>span { color: var(--muted); }
+.topic-card {
+  --topic-surface: #e7efff;
+  --topic-border: #c2d5f7;
+  --topic-accent: #2865c3;
+  background: var(--topic-surface);
+  border-color: var(--topic-border);
+  border-top: 3px solid var(--topic-accent);
+  box-shadow: 0 4px 12px #20396005;
+}
+.topic-card.violet { --topic-surface: #eeebfa; --topic-border: #d6cdef; --topic-accent: #7654b1; }
+.topic-card.teal { --topic-surface: #e2f1eb; --topic-border: #beded0; --topic-accent: #2c7b64; }
+.topic-card.orange { --topic-surface: #faf0e3; --topic-border: #ebd6b9; --topic-accent: #a36b27; }
+.topic-card:hover { border-color: var(--topic-accent); box-shadow: 0 8px 20px #254e8b12; }
+.topic-card .topic-icon { background: #ffffffa6; color: var(--topic-accent); }
+.topic-card>svg { color: var(--topic-accent); }
+.topic-card p { color: #5d7088; }
+.suggestions button { background: #e7eef9; border-color: #cddbef; color: #4a6384; }
+.suggestions button:hover { background: #dbe8fc; }
+.composer { border-color: #bdcfea; background: var(--surface); box-shadow: 0 6px 24px #203e700c; }
+.composer-bottom>span,.demo-note,.medical-note { color: var(--muted); }
+.composer textarea::placeholder { color: #70829b; }
+.search-box { background: var(--surface); border-color: var(--border); }
+.resource-card { background: var(--surface); border-color: var(--border); border-top: 3px solid #76a5df; }
+.resource-card p,.about-panel p { color: var(--muted); }
+.about-panel { background: #e4edf9; border-color: #c9daf0; }
+.conversation-title { border-color: #cad9ed; }
+.conversation-title p,.message p { color: #536983; }
+.message.user { background: #dfeafb; border: 1px solid #c8d9f3; }
+.footer { background: #e3ebf6; border-color: #cfddef; color: #5e728d; }
